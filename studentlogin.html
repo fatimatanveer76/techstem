@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="min-h-screen bg-[#0a0a0c] flex items-center justify-center p-6 font-sans antialiased">
+  <div class="w-full max-w-md bg-[#16161a] border border-white/5 rounded-[32px] p-10 shadow-2xl">
+    
+    <div class="mb-8">
+      <button><a href="homepage.html" class="text-gray-400 text-sm flex items-center gap-2 hover:text-white transition-colors mb-6">
+        <span>&larr;</span> Back to Home
+      </a></button>
+      
+      <div class="w-12 h-12 bg-[#8b5cf6]/20 flex items-center justify-center rounded-xl mb-6">
+         <span class="text-2xl">🎓</span>
+      </div>
+
+      <h1 class="text-4xl font-extrabold text-white tracking-tight mb-2 uppercase italic leading-none">
+        Create<br/>Account
+      </h1>
+      <p class="text-gray-400 text-sm">Join EduPortal as a student</p>
+    </div>
+
+    <form class="space-y-5">
+      <div class="space-y-2">
+        <label class="block text-xs font-medium text-gray-300 ml-1">Full Name *</label>
+        <input 
+          type="text" 
+          placeholder="Ali Hassan" 
+          class="w-full bg-[#1c1c21] border border-white/5 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/50 transition-all"
+        >
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-medium text-gray-300 ml-1">Email Address *</label>
+        <input 
+          type="email" 
+          placeholder="ali@example.com" 
+          class="w-full bg-[#1c1c21] border border-white/5 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/50 transition-all"
+        >
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-medium text-gray-300 ml-1">Password *</label>
+        <input 
+          type="password" 
+          placeholder="Min. 6 characters" 
+          class="w-full bg-[#1c1c21] border border-white/5 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/50 transition-all"
+        >
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-medium text-gray-300 ml-1">Phone Number</label>
+        <input 
+          type="tel" 
+          placeholder="03XX-XXXXXXX" 
+          class="w-full bg-[#1c1c21] border border-white/5 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/50 transition-all"
+        >
+      </div>
+
+      <div class="space-y-2 pb-2">
+        <label class="block text-xs font-medium text-gray-300 ml-1">Course</label>
+        <input 
+          type="text" 
+          placeholder="Frontend Web Development" 
+          class="w-full bg-[#1c1c21] border border-white/5 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-[#8b5cf6]/50 transition-all"
+        >
+      </div>
+
+      <button class="w-full bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-bold py-4 rounded-2xl shadow-lg shadow-[#8b5cf6]/20 transition-all transform active:scale-[0.98]">
+        Create My Account
+      </button>
+    </form>
+
+    <div class="mt-8 text-center space-y-4">
+      <p class="text-xs text-gray-500 font-medium">Already have an account?</p>
+      <button class="w-full bg-[#1c1c21] hover:bg-[#25252b] text-blue-200/80 font-medium py-3 rounded-2xl border border-white/5 transition-colors">
+        Log In Instead
+      </button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

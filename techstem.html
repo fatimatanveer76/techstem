@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Modern Tech Website</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+
+    body{
+      font-family: 'Inter', sans-serif;
+    }
+
+    h1,h2,h3,h4{
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .hero-bg{
+      background:
+      linear-gradient(rgba(0,0,0,0.7),
+      rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1920&auto=format&fit=crop');
+
+      background-size: cover;
+      background-position: center;
+    }
+
+    .glow{
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: #84cc16;
+      filter: blur(180px);
+      opacity: 0.15;
+      z-index: -1;
+    }
+
+    .floating{
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+
+      0%{
+        transform: translateY(0px);
+      }
+
+      50%{
+        transform: translateY(-15px);
+      }
+
+      100%{
+        transform: translateY(0px);
+      }
+    }
+
+    ::-webkit-scrollbar{
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background: #84cc16;
+      border-radius: 20px;
+    }
+    /* Container to make the map responsive and rounded */
+.map-container {
+  width: 100%;
+  height: 450px;
+  border-radius: 24px; /* Matches your course card curves */
+  overflow: hidden;
+  border: 1px solid rgba(163, 230, 53, 0.2); /* Subtle lime border */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  
+  /* The "Secret Sauce": Dark Mode Filter */
+  filter: grayscale(100%) invert(92%) contrast(83%);
+}
+
+/* Optional: Returns to color when the user interacts with it */
+.map-container iframe:hover {
+  filter: none;
+  transition: filter 0.5s ease;
+}
+  </style>
+
+</head>
+
+<body class="bg-slate-50 overflow-x-hidden">
+
+  <!-- Glow Effects -->
+
+  <div class="glow top-[-150px] left-[-150px]"></div>
+  <div class="glow bottom-[-150px] right-[-150px]"></div>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full z-50 bg-white backdrop-blur-lg border-b border-white/10">
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="flex justify-between items-center py-5">
+
+      <!-- Logo -->
+
+      <h1 class="text-3xl font-bold text-black ">
+        Tec<span class="text-[#84CC16] font-bold text-3xl">stem</span>
+      </h1>
+
+      <!-- Nav Links -->
+
+      <ul class="hidden md:flex items-center gap-10 text-slate-900/70  font-medium text-lg">
+
+        <!-- Home -->
+
+        <li>
+          <a href="#" class="relative group">
+
+            Home
+
+            <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#84CC16] transition-all duration-300 group-hover:w-full"></span>
+
+          </a>
+        </li>
+
+        <!-- About -->
+
+        <li>
+          <a href="about.html" class="relative group">
+
+            About
+
+            <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#84CC16] transition-all duration-300 group-hover:w-full"></span>
+
+          </a>
+        </li>
+
+        <!-- Courses Dropdown -->
+
+        <li class="relative group">
+
+          <button class="flex items-center gap-2 relative">
+
+            Courses
+
+            <i class="fa-solid fa-chevron-down text-xs group-hover:rotate-180 transition duration-300"></i>
+
+            <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#84CC16] transition-all duration-300 group-hover:w-full"></span>
+
+          </button>
+
+          <!-- Dropdown -->
+
+          <div
+          class="absolute top-12 left-1/2 -translate-x-1/2 w-[700px]
+          opacity-0 invisible group-hover:opacity-100
+          group-hover:visible translate-y-5 group-hover:translate-y-0
+          transition-all duration-500"
+
+          >
+
+            <div
+            class="bg-slate-900/95 backdrop-blur-xl border border-white/10
+            rounded-[30px] p-8 shadow-2xl grid grid-cols-2 gap-6">
+
+              <!-- SEO -->
+
+              <a href="#"
+              class="group/item bg-white/5 hover:bg-lime-400/10 border border-white/10 rounded-2xl p-5 transition duration-300 hover:-translate-y-1">
+
+                <div class="flex items-start gap-4">
+
+                  <div
+                  class="w-14 h-14 rounded-xl bg-[#84CC16] flex items-center justify-center text-white text-2xl">
+
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+                  </div>
+
+                  <div>
+
+                    <h3 class="text-lg font-bold text-white mb-1 group-hover/item:text-[#84CC16] transition">
+                      SEO
+                    </h3>
+
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                      Rank websites, boost visibility & dominate search engines.
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </a>
+
+              <!-- AI -->
+
+              <a href="#"
+              class="group/item bg-white/5 hover:bg-[#84CC16]/10 border border-white/10 rounded-2xl p-5 transition duration-300 hover:-translate-y-1">
+
+                <div class="flex items-start gap-4">
+
+                  <div
+                  class="w-14 h-14 rounded-xl bg-[#84CC16] flex items-center justify-center text-white text-2xl">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                  </div>
+
+                  <div>
+
+                    <h3 class="text-lg font-bold text-white mb-1 group-hover/item:text-[#84CC16] transition">
+                      Artificial Intelligence
+                    </h3>
+
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                      Build smart systems using machine learning & AI tools.
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </a>
+
+              <!-- Full Stack -->
+
+              <a href="#"
+              class="group/item bg-white/5 hover:bg-[#84CC16]/10 border border-white/10 rounded-2xl p-5 transition duration-300 hover:-translate-y-1">
+
+                <div class="flex items-start gap-4">
+
+                  <div
+                  class="w-14 h-14 rounded-xl bg-[#84CC16] flex items-center justify-center text-white text-2xl">
+
+                    <i class="fa-solid fa-code"></i>
+
+                  </div>
+
+                  <div>
+
+                    <h3 class="text-lg font-bold text-white mb-1 group-hover/item:text-lime-400 transition">
+                      Full Stack Development
+                    </h3>
+
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                      Create powerful frontend & backend web applications.
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </a>
+
+              <!-- Data Analyst -->
+
+              <a href="#"
+              class="group/item bg-white/5 hover:bg-[#84CC16]/10 border border-white/10 rounded-2xl p-5 transition duration-300 hover:-translate-y-1">
+
+                <div class="flex items-start gap-4">
+
+                  <div
+                  class="w-14 h-14 rounded-xl bg-[#84CC16] flex items-center justify-center text-white text-2xl">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                  </div>
+
+                  <div>
+
+                    <h3 class="text-lg font-bold text-white mb-1 group-hover/item:text-[#84CC16] transition">
+                      Data Analytics
+                    </h3>
+
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                      Analyze business data and uncover actionable insights.
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </a>
+
+              <!-- Cloud -->
+
+              <a href="#"
+              class="group/item bg-white/5 hover:bg-[#84CC16]/10 border border-white/10 rounded-2xl p-5 transition duration-300 hover:-translate-y-1">
+
+                <div class="flex items-start gap-4">
+
+                  <div
+                  class="w-14 h-14 rounded-xl bg-[#84CC16] flex items-center justify-center text-white text-2xl">
+
+                    <i class="fa-solid fa-cloud"></i>
+
+                  </div>
+
+                  <div>
+
+                    <h3 class="text-lg font-bold text-white mb-1 group-hover/item:text-[#84CC16] transition">
+                      Cloud Computing
+                    </h3>
+
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                      Learn AWS, cloud infrastructure & scalable deployment.
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </a>
+
+              <!-- Video Editing -->
+
+              <a href="#"
+              class="group/item bg-white/5 hover:bg-[#84CC16]/10 border border-white/10 rounded-2xl p-5 transition duration-300 hover:-translate-y-1">
+
+                <div class="flex items-start gap-4">
+
+                  <div
+                  class="w-14 h-14 rounded-xl bg-[#84CC16] flex items-center justify-center text-white text-2xl">
+
+                    <i class="fa-solid fa-film"></i>
+
+                  </div>
+
+                  <div>
+
+                    <h3 class="text-lg font-bold text-white mb-1 group-hover/item:text-lime-400 transition">
+                      Video Editing
+                    </h3>
+
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                      Master cinematic editing, reels & creative storytelling.
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </a>
+
+              <!-- Graphic Designing -->
+
+              <a href="#"
+              class="group/item bg-white/5 hover:bg-lime-400/10 border border-white/10 rounded-2xl p-5 transition duration-300 hover:-translate-y-1">
+
+                <div class="flex items-start gap-4">
+
+                  <div
+                  class="w-14 h-14 rounded-xl bg-lime-400 flex items-center justify-center text-white text-2xl">
+
+                    <i class="fa-solid fa-pen-ruler"></i>
+
+                  </div>
+
+                  <div>
+
+                    <h3 class="text-lg font-bold text-white mb-1 group-hover/item:text-lime-400 transition">
+                      Graphic Designing
+                    </h3>
+
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                      Design modern branding, UI graphics & visual content.
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </li>
+
+        <!-- Contact -->
+
+        <li>
+          <a href="#" class="relative group">
+
+            Contact
+
+            <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-lime-400 transition-all duration-300 group-hover:w-full"></span>
+
+          </a>
+        </li>
+
+      </ul>
+
+      <!-- Button -->
+
+      <button
+      class="hidden md:block bg-lime-400 hover:bg-lime-500 text-black
+      font-semibold px-6 py-3 rounded-full transition duration-300
+      hover:scale-105">
+
+        Get Started
+
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        limelight: ['Limelight', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+  <!-- <nav class="fixed top-0 w-full z-50 bg-slate-900/70 backdrop-blur-lg border-b border-white/10">
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+      <div class="flex justify-between items-center py-5">
+
+        <h1 class="text-3xl font-bold text-lime-400">
+          TECH.
+        </h1>
+
+        <ul class="hidden md:flex gap-10 text-white font-medium">
+
+          <li>
+            <a href="#" class="relative group">
+
+              Home
+
+              <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-lime-400 transition-all duration-300 group-hover:w-full"></span>
+
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="relative group">
+
+              Courses
+
+              <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-lime-400 transition-all duration-300 group-hover:w-full"></span>
+
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="relative group">
+
+              About
+
+              <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-lime-400 transition-all duration-300 group-hover:w-full"></span>
+
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="relative group">
+
+              Contact
+
+              <span class="absolute left-0 -bottom-1 w-0 h-[2px] bg-lime-400 transition-all duration-300 group-hover:w-full"></span>
+
+            </a>
+          </li>
+
+        </ul>
+
+        <button class="hidden md:block bg-lime-400 hover:bg-lime-500 text-black font-semibold px-6 py-3 rounded-full transition duration-300 hover:scale-105">
+
+          Get Started
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </nav> -->
+
+  <!-- Hero Section -->
+
+  <section class="hero-bg min-h-screen flex items-center justify-center text-center relative px-6">
+
+    <div class="max-w-4xl z-10" data-aos="fade-up">
+
+      <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6">
+
+        Build Your Future
+        <span class="text-lime-400">In Tech</span>
+
+      </h1>
+
+      <p class="text-slate-300 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
+
+        Learn AI, Web Development, Cyber Security and modern digital skills with expert instructors.
+
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-5">
+
+        <button class="bg-lime-400 hover:bg-lime-500 text-black px-8 py-4 rounded-full font-semibold transition duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(132,204,22,0.6)]">
+
+          Explore Courses
+
+        </button>
+
+        <button class="border-2 border-white text-white hover:bg-white hover:text-black px-8 py-4 rounded-full font-semibold transition duration-300 hover:scale-105">
+
+          Free Consultation
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Stats Section -->
+
+  <section class="py-24 px-6">
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <div class="bg-slate-900 rounded-3xl p-10 text-center shadow-xl hover:-translate-y-2 transition duration-300" data-aos="zoom-in">
+
+        <h2 class="text-5xl font-bold text-lime-400 mb-3">
+          5000+
+        </h2>
+
+        <p class="text-slate-300 text-lg">
+          Students
+        </p>
+
+      </div>
+
+      <div class="bg-slate-900 rounded-3xl p-10 text-center shadow-xl hover:-translate-y-2 transition duration-300" data-aos="zoom-in">
+
+        <h2 class="text-5xl font-bold text-lime-400 mb-3">
+          25+
+        </h2>
+
+        <p class="text-slate-300 text-lg">
+          Courses
+        </p>
+
+      </div>
+
+      <div class="bg-slate-900 rounded-3xl p-10 text-center shadow-xl hover:-translate-y-2 transition duration-300" data-aos="zoom-in">
+
+        <h2 class="text-5xl font-bold text-lime-400 mb-3">
+          95%
+        </h2>
+
+        <p class="text-slate-300 text-lg">
+          Success Rate
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Courses Section -->
+
+  <section class="py-24 px-6 bg-gradient-to-b from-white to-slate-100">
+
+    <div class="max-w-7xl mx-auto">
+         
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-16" data-aos="fade-up">
+
+        Our Popular Courses
+
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        <!-- Card -->
+
+        <div class="bg-white rounded-[30px] p-8 shadow-lg hover:shadow-2xl hover:-translate-y-3 transition duration-500 relative overflow-hidden group" data-aos="fade-up">
+
+          <div class="absolute top-0 left-0 h-2 w-full bg-lime-400"></div>
+
+          <div class="w-20 h-20 rounded-2xl bg-lime-400 flex items-center justify-center mb-6 group-hover:rotate-6 transition duration-300">
+
+            <i class="fa-solid fa-code text-3xl text-white"></i>
+
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Web Development
+          </h3>
+
+          <p class="text-slate-600 leading-relaxed mb-6">
+
+            Learn HTML, CSS, JavaScript, React and backend development from scratch.
+
+          </p>
+
+          <button class="bg-slate-900 hover:bg-black text-white px-6 py-3 rounded-full transition duration-300">
+
+            Learn More
+
+          </button>
+
+        </div>
+
+        <!-- Card -->
+
+        <div class="bg-white rounded-[30px] p-8 shadow-lg hover:shadow-2xl hover:-translate-y-3 transition duration-500 relative overflow-hidden group" data-aos="fade-up">
+
+          <div class="absolute top-0 left-0 h-2 w-full bg-lime-400"></div>
+
+          <div class="w-20 h-20 rounded-2xl bg-lime-400 flex items-center justify-center mb-6 group-hover:rotate-6 transition duration-300">
+
+            <i class="fa-solid fa-brain text-3xl text-white"></i>
+
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Artificial Intelligence
+          </h3>
+
+          <p class="text-slate-600 leading-relaxed mb-6">
+
+            Master machine learning, AI tools and real-world applications.
+
+          </p>
+
+          <button class="bg-slate-900 hover:bg-black text-white px-6 py-3 rounded-full transition duration-300">
+
+            Learn More
+
+          </button>
+
+        </div>
+
+        <!-- Card -->
+
+        <div class="bg-white rounded-[30px] p-8 shadow-lg hover:shadow-2xl hover:-translate-y-3 transition duration-500 relative overflow-hidden group" data-aos="fade-up">
+
+          <div class="absolute top-0 left-0 h-2 w-full bg-lime-400"></div>
+
+          <div class="w-20 h-20 rounded-2xl bg-lime-400 flex items-center justify-center mb-6 group-hover:rotate-6 transition duration-300">
+
+            <i class="fa-solid fa-shield-halved text-3xl text-white"></i>
+
+          </div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Cyber Security
+          </h3>
+
+          <p class="text-slate-600 leading-relaxed mb-6">
+
+            Learn ethical hacking, security analysis and cyber protection techniques.
+
+          </p>
+
+          <button class="bg-slate-900 hover:bg-black text-white px-6 py-3 rounded-full transition duration-300">
+
+            Learn More
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Why Choose Us -->
+
+  <section class="bg-white py-24 px-6">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+    
+    <div class="space-y-8">
+      <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-black leading-tight">
+        Why Choose <span class="text-lime-500">Us?</span>
+      </h2>
+      <p class="text-lg text-slate-600 leading-relaxed max-w-xl">
+        We provide industry-level training with practical projects, mentorship and modern learning techniques.
+      </p>
+
+      <ul class="space-y-6 text-slate-800 text-base">
+        <li class="flex items-center gap-4 group">
+          <div class="w-10 h-10 rounded-xl bg-lime-100 flex items-center justify-center transition group-hover:bg-lime-500">
+            <i class="fa fa-check text-lime-600 transition group-hover:text-white"></i>
+          </div>
+          <span>Experienced Mentors from top tech firms.</span>
+        </li>
+        <li class="flex items-center gap-4 group">
+          <div class="w-10 h-10 rounded-xl bg-lime-100 flex items-center justify-center transition group-hover:bg-lime-500">
+            <i class="fa fa-check text-lime-600 transition group-hover:text-white"></i>
+          </div>
+          <span>Work on Real Projects for your portfolio.</span>
+        </li>
+        <li class="flex items-center gap-4 group">
+          <div class="w-10 h-10 rounded-xl bg-lime-100 flex items-center justify-center transition group-hover:bg-lime-500">
+            <i class="fa fa-check text-lime-600 transition group-hover:text-white"></i>
+          </div>
+          <span>Personalized Career Guidance & mock interviews.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="p-4 bg-slate-50 rounded-3xl aspect-square flex items-center justify-center border border-slate-100 shadow-inner overflow-hidden">
+        <img src="download (1).jpg" alt="Tech Learning" class="w-4/5 object-contain">
+    </div>
+
+  </div>
+</section>
+
+  <!-- Testimonials -->
+
+  <!-- <section class="py-24 px-6 bg-slate-900">
+
+    <div class="max-w-7xl mx-auto">
+
+      <h2 class="text-5xl font-bold text-center text-white mb-16">
+
+        What Students Say
+
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div class="bg-white/10 backdrop-blur-lg border border-white/10 rounded-3xl p-8 text-white hover:-translate-y-2 transition duration-300">
+
+          <p class="text-slate-300 leading-relaxed mb-6">
+
+            Amazing platform for learning modern tech skills with practical experience.
+
+          </p>
+
+          <h3 class="font-bold text-xl">
+            Sarah Khan
+          </h3>
+
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-lg border border-white/10 rounded-3xl p-8 text-white hover:-translate-y-2 transition duration-300">
+
+          <p class="text-slate-300 leading-relaxed mb-6">
+
+            The mentorship and projects helped me improve my portfolio significantly.
+
+          </p>
+
+          <h3 class="font-bold text-xl">
+            Ali Hassan
+          </h3>
+
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-lg border border-white/10 rounded-3xl p-8 text-white hover:-translate-y-2 transition duration-300">
+
+          <p class="text-slate-300 leading-relaxed mb-6">
+
+            One of the best learning experiences with clean UI and structured courses.
+
+          </p>
+
+          <h3 class="font-bold text-xl">
+            Fatima Noor
+          </h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section> -->
+  <section class="bg-[#0a0a0a] py-24 px-6 relative overflow-hidden">
+  
+  <div class="absolute top-0 right-0 w-64 h-64 bg-lime-400/5 rounded-full blur-[100px]"></div>
+  <div class="absolute bottom-0 left-0 w-64 h-64 bg-lime-400/5 rounded-full blur-[100px]"></div>
+
+  <div class="max-w-7xl mx-auto text-center">
+    <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">
+      What Students <span class="text-lime-400">Say</span>
+    </h2>
+    <p class="text-slate-400 mb-16 max-w-2xl mx-auto">
+      Real stories from students who transformed their careers through our technical programs.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      
+      <div class="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-lime-400/50 transition-all duration-500 hover:bg-white/[0.08] relative">
+        <div class="text-lime-400 text-4xl font-serif absolute top-4 right-6 opacity-20 group-hover:opacity-100 transition-opacity">“</div>
+        <p class="text-slate-300 italic mb-8 leading-relaxed text-left">
+          "Amazing platform for learning modern tech skills with practical experience. The curriculum is perfectly aligned with industry standards."
+        </p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-lime-400 to-green-600 flex items-center justify-center font-bold text-black text-sm">SK</div>
+          <div class="text-left">
+            <h4 class="text-white font-bold">Sarah Khan</h4>
+            <p class="text-xs text-lime-400 uppercase tracking-widest">Web Developer</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-lime-400/50 transition-all duration-500 hover:bg-white/[0.08] relative scale-105 shadow-2xl z-10">
+        <div class="text-lime-400 text-4xl font-serif absolute top-4 right-6 opacity-20 group-hover:opacity-100 transition-opacity">“</div>
+        <p class="text-slate-300 italic mb-8 leading-relaxed text-left">
+          "The mentorship and projects helped me improve my portfolio significantly. I landed my first internship just weeks after finishing the course!"
+        </p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-lime-400 to-green-600 flex items-center justify-center font-bold text-black text-sm">AH</div>
+          <div class="text-left">
+            <h4 class="text-white font-bold">Ali Hassan</h4>
+            <p class="text-xs text-lime-400 uppercase tracking-widest">UI Designer</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-lime-400/50 transition-all duration-500 hover:bg-white/[0.08] relative">
+        <div class="text-lime-400 text-4xl font-serif absolute top-4 right-6 opacity-20 group-hover:opacity-100 transition-opacity">“</div>
+        <p class="text-slate-300 italic mb-8 leading-relaxed text-left">
+          "One of the best learning experiences with clean UI and structured courses. Highly recommended for anyone starting their tech journey."
+        </p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-lime-400 to-green-600 flex items-center justify-center font-bold text-black text-sm">FN</div>
+          <div class="text-left">
+            <h4 class="text-white font-bold">Fatima Noor</h4>
+            <p class="text-xs text-lime-400 uppercase tracking-widest">Data Analyst</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="map-container">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d27214.23167848566!2d74.325055!3d31.502759!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391905007e845b0f%3A0xa155c8b3c3ddc8ea!2sTecstem%20Technologies!5e0!3m2!1sen!2sus!4v1778700968285!5m2!1sen!2sus" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+  <!-- Footer -->
+
+  <footer class="relative bg-[#0a0a0a] text-white pt-20 pb-10 px-6 overflow-hidden">
+  <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-lime-400 to-transparent opacity-50"></div>
+
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative z-10">
+    
+    <div class="space-y-6">
+      <h2 class="text-3xl font-extrabold tracking-tighter">
+        TECHSTEM <span class="text-lime-400">technologies</span>
+      </h2>
+      <p class="text-slate-400 leading-relaxed text-sm">
+        Empowering the next generation of tech leaders through hands-on training in programming, cybersecurity, and digital marketing. High-impact courses for high-impact careers.
+      </p>
+      <div class="flex gap-5">
+        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-lime-400 hover:text-black transition-all duration-300 transform hover:-translate-y-1">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-lime-400 hover:text-black transition-all duration-300 transform hover:-translate-y-1">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-lime-400 hover:text-black transition-all duration-300 transform hover:-translate-y-1">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold mb-6 uppercase tracking-widest text-white">Explore</h3>
+      <ul class="space-y-4 text-slate-400 text-sm">
+        <li><a href="#" class="hover:text-lime-400 transition-colors flex items-center gap-2"><span>→</span> Home</a></li>
+        <li><a href="#" class="hover:text-lime-400 transition-colors flex items-center gap-2"><span>→</span> Courses</a></li>
+        <li><a href="#" class="hover:text-lime-400 transition-colors flex items-center gap-2"><span>→</span> About Us</a></li>
+        <li><a href="#" class="hover:text-lime-400 transition-colors flex items-center gap-2"><span>→</span> Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold mb-6 uppercase tracking-widest text-white">Get In Touch</h3>
+      <div class="space-y-4 text-slate-400 text-sm italic">
+        <div class="flex items-start gap-3">
+          <i class="fa fa-map-marker text-lime-400 mt-1"></i>
+          <span>14-A, First Floor, Ali Block, New Garden Town, Lahore, Pakistan</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <i class="fa fa-envelope text-lime-400"></i>
+          <a href="mailto:info@tecstem.com" class="hover:text-lime-400 transition-colors">info@tecstem.com</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <i class="fa fa-phone text-lime-400"></i>
+          <span>+92 300 8467836</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-xs">
+    <p>© 2026 TechStem Technologies. All Rights Reserved.</p>
+    <div class="flex gap-6">
+      <a href="#" class="hover:text-white">Privacy Policy</a>
+      <a href="#" class="hover:text-white">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+  <!-- AOS -->
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+
+    AOS.init({
+      duration:1000,
+      once:true
+    });
+
+  </script>
+
+</body>
+</html>
